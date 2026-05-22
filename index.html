@@ -161,13 +161,33 @@
   }
 
   /* ── TABLE ── */
-  .table-wrap {
+  .table-outer {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--bg2);
   }
-  .tarifa-table { width: 100%; border-collapse: collapse; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(67,97,238,0.3) transparent;
+  }
+  .table-wrap::-webkit-scrollbar { height: 4px; }
+  .table-wrap::-webkit-scrollbar-track { background: transparent; }
+  .table-wrap::-webkit-scrollbar-thumb { background: rgba(67,97,238,0.35); border-radius: 99px; }
+  .scroll-hint {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .scroll-hint svg { width: 14px; height: 14px; flex-shrink: 0; }
+  @media (max-width: 640px) { .scroll-hint { display: flex; } }
+  .tarifa-table { width: 100%; min-width: 620px; border-collapse: collapse; }
   .tarifa-table thead tr {
     border-bottom: 1px solid var(--border2);
     background: var(--bg3);
@@ -466,9 +486,30 @@
   .header-pills   { animation-delay: 0.35s; }
 
   @media print { .btn-csv, .btn-cta { display: none; } }
-  @media (max-width: 600px) {
-    .tarifa-table th:nth-child(4),
-    .tarifa-table td:nth-child(4) { display: none; }
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .page { padding: 0 1rem 4rem; }
+    header { padding: 3.5rem 1rem 3rem; }
+    header h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
+    .header-desc { font-size: 13px; }
+    .orb-1 { width: 260px; height: 260px; }
+    .orb-2 { width: 220px; height: 220px; }
+    .table-outer { border-radius: var(--radius-md); }
+    .servicios-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 2.5rem 1.25rem; border-radius: var(--radius-lg); }
+    .cta-section h2 { font-size: 1.7rem; }
+    .btn-cta { font-size: 14px; padding: 15px 28px; width: 100%; justify-content: center; }
+    .csv-bar { justify-content: stretch; }
+    .btn-csv { width: 100%; justify-content: center; }
+    .section-label span { font-size: 9px; letter-spacing: 0.14em; }
+    .clause-box { padding: 1.25rem 1.1rem; }
+    .header-pills { gap: 6px; }
+    .h-pill { font-size: 10px; padding: 3px 10px; }
+  }
+  @media (max-width: 400px) {
+    header h1 { font-size: 2rem; }
   }
 </style>
 </head>
@@ -495,7 +536,13 @@
   <!-- A) MATRIZ DE TARIFAS -->
   <div class="section-label"><span class="dot"></span><span>A — Matriz de tarifas</span></div>
 
-  <div class="table-wrap">
+  <p class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M15 8l4 4-4 4"/></svg>
+    Desliza para ver toda la tabla
+  </p>
+
+  <div class="table-outer">
+    <div class="table-wrap">
     <table class="tarifa-table" id="tarifa-table">
       <thead>
         <tr>
@@ -574,7 +621,8 @@
         </tr>
       </tbody>
     </table>
-  </div>
+    </div><!-- /.table-wrap -->
+  </div><!-- /.table-outer -->
 
   <div class="csv-bar">
     <button class="btn-csv" onclick="downloadCSV()">
@@ -638,7 +686,7 @@
     <p class="cta-eyebrow">EnLampa.cl</p>
     <h2>¿Listo para activar<br>tu campaña?</h2>
     <p>Convierte tu inversión en un activo digital permanente. Selecciona tu tarifa y empieza hoy.</p>
-    <a class="btn-cta" href="https://wa.me/message/DS2XSTILYOGVO1" target="_blank" rel="noopener">
+    <a class="btn-cta" href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Quiero%20contratar%20un%20espacio%20publicitario%20para%20mi%20emprendimiento.%20%C2%BFMe%20dar%C3%ADas%20los%20detalles%20para%20transferir%3F" target="_blank" rel="noopener">
       Empezar Campaña · Cómo Pagar
       <span class="arrow">→</span>
     </a>
@@ -681,7 +729,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.serv-card, .clause-box, .table-wrap, .cta-section').forEach((el, i) => {
+document.querySelectorAll('.serv-card, .clause-box, .table-outer, .cta-section').forEach((el, i) => {
   el.style.cssText += `opacity:0; transform:translateY(24px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1) ${i*0.06}s, transform 0.55s cubic-bezier(0.22,1,0.36,1) ${i*0.06}s, border-color 0.35s, background 0.35s, box-shadow 0.35s`;
   observer.observe(el);
 });
