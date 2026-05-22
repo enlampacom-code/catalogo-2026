@@ -3,702 +3,973 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EnLampa.cl — Catálogo Comercial</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<meta name="description" content="EnLampa.cl — Plataforma de publicidad digital y digitalización comercial para negocios de Lampa, Chile. Redes sociales, reels, sitio web, Google Maps y más.">
+<meta name="keywords" content="publicidad digital Lampa, marketing local Lampa, redes sociales Lampa, EnLampa">
+<title>EnLampa.cl — Impulsamos los negocios de Lampa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --green:   #00dfa2;
-    --blue:    #4361ee;
-    --yellow:  #ffd60a;
-    --light:   #f8f9fa;
+/* ═══════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════ */
+:root {
+  --green:  #00dfa2;
+  --blue:   #4361ee;
+  --yellow: #ffd60a;
+  --light:  #f8f9fa;
+  --bg:     #080810;
+  --bg2:    #0f0f1a;
+  --bg3:    #14141f;
+  --bg4:    #1a1a28;
+  --border: rgba(255,255,255,0.07);
+  --b2:     rgba(255,255,255,0.11);
+  --text:   #eaeaf4;
+  --muted:  rgba(234,234,244,0.48);
+  --dim:    rgba(234,234,244,0.22);
+  --ease:   cubic-bezier(0.22,1,0.36,1);
+  --t:      0.32s;
+  --wanum:  56920466352;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button,a{cursor:pointer}
 
-    --bg:      #0a0a0f;
-    --bg2:     #111118;
-    --bg3:     #16161f;
-    --border:  rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text:    #e8e8f0;
-    --muted:   rgba(232,232,240,0.45);
-    --dimmed:  rgba(232,232,240,0.22);
+/* ═══════════════════════════════════════
+   DECORATIVOS GLOBALES
+═══════════════════════════════════════ */
+.orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.orb-1{width:600px;height:600px;background:var(--blue);opacity:.09;top:-200px;left:-180px}
+.orb-2{width:500px;height:500px;background:var(--green);opacity:.07;bottom:5%;right:-150px}
+.orb-3{width:300px;height:300px;background:var(--yellow);opacity:.04;top:50%;left:40%}
 
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
-    --radius-xl: 32px;
+/* ═══════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════ */
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem;width:100%}
+.section{position:relative;z-index:1;padding:5rem 0}
+.section-sm{padding:3.5rem 0}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:1.25rem}
+.tag-green{background:rgba(0,223,162,.08);border:1px solid rgba(0,223,162,.2);color:var(--green)}
+.tag-blue{background:rgba(67,97,238,.1);border:1px solid rgba(67,97,238,.25);color:#8fa3ff}
+.tag-yellow{background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.2);color:var(--yellow)}
+h2.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:.75rem}
+.section-sub{font-size:15px;color:var(--muted);max-width:560px;margin-bottom:2.5rem}
+.divider{width:48px;height:2px;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:2px;margin-bottom:1.5rem}
 
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --t:    0.35s;
-  }
+/* ── BOTONES ── */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;padding:13px 26px;border-radius:999px;border:none;transition:transform var(--t) var(--ease),box-shadow var(--t),background var(--t),opacity var(--t)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 20px rgba(67,97,238,.35)}
+.btn-primary:hover{background:#5472f5;box-shadow:0 8px 32px rgba(67,97,238,.5)}
+.btn-green{background:var(--green);color:#041a13;font-weight:600;box-shadow:0 4px 20px rgba(0,223,162,.3)}
+.btn-green:hover{background:#00f2b0;box-shadow:0 8px 32px rgba(0,223,162,.45)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--b2)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04)}
+.btn-sm{padding:9px 18px;font-size:12.5px}
+.btn-lg{padding:17px 38px;font-size:15px}
+.btn-full{width:100%;justify-content:center}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,16,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.9rem 0;transition:background var(--t)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links a{font-size:13.5px;color:var(--muted);font-weight:400;transition:color var(--t)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:.75rem}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform var(--t),opacity var(--t)}
+.mobile-menu{display:none;flex-direction:column;gap:.5rem;padding:1rem 1.5rem 1.5rem;background:var(--bg2);border-bottom:1px solid var(--border)}
+.mobile-menu a{font-size:15px;color:var(--muted);padding:.5rem 0;border-bottom:1px solid var(--border)}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu.open{display:flex}
 
-  html { scroll-behavior: smooth; }
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:5rem 0 4rem}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 20%,transparent 100%);z-index:0}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,223,162,.07);border:1px solid rgba(0,223,162,.18);color:var(--green);padding:6px 16px;border-radius:999px;margin-bottom:1.5rem}
+.hero-badge .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:1.25rem}
+.hero h1 .accent{color:var(--green)}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:2rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.25rem;transition:border-color var(--t),transform var(--t) var(--ease)}
+.stat-card:hover{border-color:rgba(0,223,162,.25);transform:translateY(-3px)}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:var(--green);line-height:1}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+/* visual right panel */
+.hero-visual{position:relative}
+.hero-panel{background:var(--bg2);border:1px solid var(--b2);border-radius:24px;padding:1.75rem;overflow:hidden;position:relative}
+.hero-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(67,97,238,.12),transparent 60%);pointer-events:none}
+.panel-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.panel-dot{width:10px;height:10px;border-radius:50%}
+.panel-title{font-size:13px;font-weight:500;color:var(--muted)}
+.metric-row{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--bg3);border-radius:12px;margin-bottom:.6rem;border:1px solid var(--border);transition:border-color var(--t)}
+.metric-row:hover{border-color:var(--b2)}
+.metric-label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.metric-label .ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.metric-val{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--green)}
+.bar-wrap{height:4px;background:var(--border);border-radius:2px;margin-top:.5rem;overflow:hidden}
+.bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--green));animation:grow 1.5s var(--ease) .3s both}
+@keyframes grow{from{width:0}to{width:var(--w)}}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
+/* ═══════════════════════════════════════
+   SERVICIOS
+═══════════════════════════════════════ */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.serv-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:1.5rem 1.4rem;display:flex;flex-direction:column;gap:.75rem;transition:border-color var(--t) var(--ease),transform var(--t) var(--ease),box-shadow var(--t)}
+.serv-card:hover{border-color:rgba(0,223,162,.28);transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.5),0 0 0 1px rgba(0,223,162,.07)}
+.serv-icon-wrap{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:transform var(--t) var(--ease)}
+.serv-card:hover .serv-icon-wrap{transform:scale(1.08) rotate(-3deg)}
+.ic-blue{background:rgba(67,97,238,.12);border:1px solid rgba(67,97,238,.2)}
+.ic-green{background:rgba(0,223,162,.1);border:1px solid rgba(0,223,162,.18)}
+.ic-yellow{background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.18)}
+.serv-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.serv-card p{font-size:13px;color:var(--muted);line-height:1.65;flex:1}
+.serv-benefits{display:flex;flex-direction:column;gap:4px;margin-top:.25rem}
+.serv-benefits li{font-size:12px;color:rgba(0,223,162,.8);display:flex;align-items:center;gap:6px}
+.serv-benefits li::before{content:'→';font-size:11px;color:var(--green)}
 
-  /* ── GLOW ORBS (decorativos) ── */
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.12;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .orb-1 { width: 500px; height: 500px; background: var(--blue);  top: -150px; left: -100px; }
-  .orb-2 { width: 400px; height: 400px; background: var(--green); bottom: 10%; right: -120px; }
+/* ═══════════════════════════════════════
+   PLANES
+═══════════════════════════════════════ */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start}
+.plan-card{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:2rem 1.75rem;position:relative;transition:transform var(--t) var(--ease),border-color var(--t),box-shadow var(--t)}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.plan-card.featured{border-color:rgba(0,223,162,.35);background:linear-gradient(160deg,rgba(0,223,162,.06) 0%,var(--bg2) 60%)}
+.plan-card.featured:hover{border-color:rgba(0,223,162,.55)}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--green);color:#041a13;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.plan-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:.35rem}
+.plan-desc{font-size:12.5px;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+.plan-features{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.75rem}
+.plan-features li{font-size:13px;color:var(--text);display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.plan-features li .chk{width:18px;height:18px;border-radius:50%;background:rgba(0,223,162,.12);border:1px solid rgba(0,223,162,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:var(--green);margin-top:2px}
 
-  /* ── HEADER ── */
-  header {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 5rem 2rem 4rem;
-    border-bottom: 1px solid var(--border);
-    overflow: hidden;
-  }
-  .header-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-  }
-  .header-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--green);
-    background: rgba(0,223,162,0.08);
-    border: 1px solid rgba(0,223,162,0.2);
-    padding: 5px 14px;
-    border-radius: 999px;
-    margin-bottom: 1.5rem;
-  }
-  header h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 7vw, 5rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 1rem;
-  }
-  header h1 .accent { color: var(--green); }
-  .header-desc {
-    font-size: 15px;
-    color: var(--muted);
-    max-width: 440px;
-    margin: 0 auto;
-  }
-  .header-pills {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 1.75rem;
-  }
-  .h-pill {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border: 1px solid var(--border2);
-    padding: 4px 12px;
-    border-radius: 999px;
-  }
+/* ═══════════════════════════════════════
+   POR QUÉ ELEGIRNOS
+═══════════════════════════════════════ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.why-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:1.5rem 1.4rem;transition:border-color var(--t),transform var(--t) var(--ease)}
+.why-card:hover{border-color:rgba(67,97,238,.3);transform:translateY(-4px)}
+.why-icon{font-size:1.8rem;margin-bottom:.75rem}
+.why-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:.4rem}
+.why-card p{font-size:13px;color:var(--muted);line-height:1.65}
 
-  /* ── PAGE ── */
-  .page {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 1.5rem 5rem;
-  }
+/* ═══════════════════════════════════════
+   GOOGLE MAPS PRÓXIMAMENTE
+═══════════════════════════════════════ */
+.maps-section{background:linear-gradient(135deg,rgba(67,97,238,.1) 0%,rgba(0,223,162,.06) 100%);border:1px solid rgba(67,97,238,.2);border-radius:28px;padding:3.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;overflow:hidden}
+.maps-section::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(67,97,238,.15),transparent 70%);pointer-events:none}
+.maps-list{display:flex;flex-direction:column;gap:.85rem;margin-top:1.5rem}
+.maps-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.maps-list li .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;box-shadow:0 0 8px var(--blue)}
+.maps-mockup{background:var(--bg2);border:1px solid var(--b2);border-radius:18px;padding:1.5rem;position:relative}
+.map-pin{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:var(--bg3);border-radius:12px;margin-bottom:.6rem;border:1px solid var(--border)}
+.pin-ico{font-size:18px}
+.pin-info{flex:1}
+.pin-name{font-size:13px;font-weight:500}
+.pin-sub{font-size:11.5px;color:var(--muted)}
+.pin-stars{color:var(--yellow);font-size:12px;letter-spacing:.05em}
+.coming-label{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(67,97,238,.15);border:1px solid rgba(67,97,238,.3);color:#8fa3ff;padding:3px 10px;border-radius:999px}
 
-  /* ── SECTION LABEL ── */
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 4rem 0 1.5rem;
-  }
-  .section-label .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--blue);
-    flex-shrink: 0;
-    box-shadow: 0 0 8px var(--blue);
-  }
-  .section-label span {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--blue);
-    white-space: nowrap;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+/* ═══════════════════════════════════════
+   TESTIMONIOS
+═══════════════════════════════════════ */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.test-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:1.5rem;transition:border-color var(--t),transform var(--t) var(--ease)}
+.test-card:hover{border-color:var(--b2);transform:translateY(-3px)}
+.test-stars{color:var(--yellow);font-size:14px;letter-spacing:.1em;margin-bottom:.75rem}
+.test-text{font-size:13.5px;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:1rem;flex:1}
+.test-author{display:flex;align-items:center;gap:.75rem}
+.test-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;flex-shrink:0}
+.test-name{font-size:13px;font-weight:500}
+.test-biz{font-size:12px;color:var(--muted)}
 
-  /* ── TABLE ── */
-  .table-outer {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--bg2);
-  }
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(67,97,238,0.3) transparent;
-  }
-  .table-wrap::-webkit-scrollbar { height: 4px; }
-  .table-wrap::-webkit-scrollbar-track { background: transparent; }
-  .table-wrap::-webkit-scrollbar-thumb { background: rgba(67,97,238,0.35); border-radius: 99px; }
-  .scroll-hint {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 0.6rem;
-  }
-  .scroll-hint svg { width: 14px; height: 14px; flex-shrink: 0; }
-  @media (max-width: 640px) { .scroll-hint { display: flex; } }
-  .tarifa-table { width: 100%; min-width: 620px; border-collapse: collapse; }
-  .tarifa-table thead tr {
-    border-bottom: 1px solid var(--border2);
-    background: var(--bg3);
-  }
-  .tarifa-table th {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 0.9rem 1rem;
-    text-align: left;
-    color: var(--dimmed);
-  }
-  .tarifa-table td {
-    padding: 0.85rem 1rem;
-    font-size: 13.5px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: middle;
-    transition: background var(--t) var(--ease);
-  }
-  .tarifa-table tr:last-child td { border-bottom: none; }
-  .tarifa-table tbody tr {
-    transition: background var(--t) var(--ease);
-  }
-  .tarifa-table tbody tr:hover td { background: rgba(67,97,238,0.06); }
-  .tarifa-table tr.highlight-row td { background: rgba(0,223,162,0.04); }
-  .tarifa-table tr.highlight-row:hover td { background: rgba(0,223,162,0.08); }
+/* ═══════════════════════════════════════
+   MATRIZ DE TARIFAS
+═══════════════════════════════════════ */
+.table-outer{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--bg2)}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(67,97,238,.3) transparent}
+.table-scroll::-webkit-scrollbar{height:4px}
+.table-scroll::-webkit-scrollbar-thumb{background:rgba(67,97,238,.35);border-radius:99px}
+.tarifa-table{width:100%;min-width:640px;border-collapse:collapse}
+.tarifa-table thead tr{background:var(--bg3);border-bottom:1px solid var(--b2)}
+.tarifa-table th{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.9rem 1rem;text-align:left;color:var(--dim);white-space:nowrap}
+.tarifa-table td{padding:.8rem 1rem;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;transition:background var(--t)}
+.tarifa-table tr:last-child td{border-bottom:none}
+.tarifa-table tbody tr:hover td{background:rgba(67,97,238,.05)}
+.tarifa-table tr.hl td{background:rgba(0,223,162,.04)}
+.tarifa-table tr.hl:hover td{background:rgba(0,223,162,.08)}
+.code-badge{font-size:11px;font-weight:500;background:rgba(0,223,162,.1);color:var(--green);padding:3px 8px;border-radius:8px;border:1px solid rgba(0,223,162,.18);white-space:nowrap}
+.tipo-pill{font-size:10.5px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tp-u{background:rgba(67,97,238,.12);color:#8fa3f5;border:1px solid rgba(67,97,238,.2)}
+.tp-c{background:rgba(0,223,162,.1);color:var(--green);border:1px solid rgba(0,223,162,.18)}
+.tp-k{background:rgba(67,97,238,.22);color:#b0bfff;border:1px solid rgba(67,97,238,.3)}
+.perm{font-size:11px;color:var(--green);font-weight:500}
+.red-tags{display:flex;flex-wrap:wrap;gap:4px}
+.r-tag{font-size:10px;padding:2px 7px;border:1px solid var(--b2);border-radius:7px;color:var(--muted);white-space:nowrap}
+.scroll-hint{display:none;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-bottom:.6rem}
+.scroll-hint svg{width:14px;height:14px}
 
-  .code-badge {
-    font-family: 'Inter', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    background: rgba(0,223,162,0.1);
-    color: var(--green);
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-    letter-spacing: 0.05em;
-    border: 1px solid rgba(0,223,162,0.18);
-  }
-  .tipo-pill {
-    font-size: 10.5px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .tipo-unit  { background: rgba(67,97,238,0.12);  color: #8fa3f5; border: 1px solid rgba(67,97,238,0.2); }
-  .tipo-combo { background: rgba(0,223,162,0.1);   color: var(--green); border: 1px solid rgba(0,223,162,0.18); }
-  .tipo-kit   { background: rgba(67,97,238,0.22);  color: #b0bfff; border: 1px solid rgba(67,97,238,0.3); }
-  .precio { font-weight: 600; font-size: 14px; white-space: nowrap; color: var(--text); }
-  .perm { font-size: 11px; color: var(--green); font-weight: 500; }
-  .red-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .red-tag {
-    font-size: 10px;
-    padding: 2px 7px;
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    color: var(--muted);
-    white-space: nowrap;
-    transition: border-color var(--t), color var(--t);
-  }
-  tr:hover .red-tag { border-color: rgba(255,255,255,0.2); color: var(--text); }
+/* ═══════════════════════════════════════
+   CLAUSULA
+═══════════════════════════════════════ */
+.clause-box{background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--blue);border-radius:0 16px 16px 0;padding:1.75rem 2rem;transition:border-left-color var(--t)}
+.clause-box:hover{border-left-color:var(--green)}
+.clause-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:1rem}
+.clause-box p{font-size:13.5px;color:var(--muted);margin-bottom:.85rem;line-height:1.8}
+.clause-box p:last-child{margin-bottom:0}
+.clause-box strong{font-weight:500;color:var(--text)}
 
-  /* ── CSV BTN ── */
-  .csv-bar { display: flex; justify-content: flex-end; margin-top: 1rem; }
-  .btn-csv {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--blue);
-    background: rgba(67,97,238,0.08);
-    border: 1px solid rgba(67,97,238,0.25);
-    padding: 8px 18px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background var(--t) var(--ease), border-color var(--t), transform var(--t) var(--ease), box-shadow var(--t);
-  }
-  .btn-csv:hover {
-    background: rgba(67,97,238,0.18);
-    border-color: rgba(67,97,238,0.5);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(67,97,238,0.2);
-  }
-  .btn-csv:active { transform: translateY(0); }
-  .btn-csv svg { width: 13px; height: 13px; flex-shrink: 0; }
+/* ═══════════════════════════════════════
+   CSV BAR
+═══════════════════════════════════════ */
+.csv-bar{display:flex;justify-content:flex-end;margin-top:.85rem}
+.btn-csv{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;color:#8fa3ff;background:rgba(67,97,238,.08);border:1px solid rgba(67,97,238,.22);padding:8px 18px;border-radius:999px;cursor:pointer;transition:background var(--t),border-color var(--t),transform var(--t) var(--ease)}
+.btn-csv:hover{background:rgba(67,97,238,.18);border-color:rgba(67,97,238,.45);transform:translateY(-1px)}
+.btn-csv svg{width:13px;height:13px}
 
-  /* ── CLAUSE ── */
-  .clause-box {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--blue);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    padding: 1.75rem 2rem;
-    transition: border-color var(--t);
-  }
-  .clause-box:hover { border-color: rgba(255,255,255,0.12); border-left-color: var(--green); }
-  .clause-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 1.1rem;
-    color: var(--text);
-  }
-  .clause-box p {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: 0.9rem;
-    line-height: 1.8;
-  }
-  .clause-box p:last-child { margin-bottom: 0; }
-  .clause-box strong { font-weight: 500; color: var(--text); }
+/* ═══════════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════════ */
+.cta-final{background:linear-gradient(160deg,rgba(67,97,238,.12) 0%,rgba(0,223,162,.07) 100%);border:1px solid rgba(67,97,238,.2);border-radius:28px;padding:4rem 3rem;text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:400px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--green),transparent)}
+.cta-final h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.75rem}
+.cta-final p{color:var(--muted);font-size:15px;max-width:440px;margin:0 auto 2rem}
+.cta-final .btn-lg{animation:cta-pulse 2.5s ease-in-out infinite}
+@keyframes cta-pulse{0%,100%{box-shadow:0 4px 24px rgba(0,223,162,.3)}50%{box-shadow:0 8px 40px rgba(0,223,162,.55)}}
 
-  /* ── SERVICIOS ── */
-  .servicios-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
-  }
-  .serv-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem 1.25rem;
-    transition:
-      border-color var(--t) var(--ease),
-      transform var(--t) var(--ease),
-      box-shadow var(--t) var(--ease),
-      background var(--t);
-    cursor: default;
-  }
-  .serv-card:hover {
-    border-color: rgba(0,223,162,0.3);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,223,162,0.08);
-    background: var(--bg3);
-  }
-  .serv-icon {
-    width: 42px; height: 42px;
-    background: rgba(67,97,238,0.12);
-    border: 1px solid rgba(67,97,238,0.2);
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-    transition: background var(--t), border-color var(--t), transform var(--t) var(--ease);
-  }
-  .serv-card:hover .serv-icon {
-    background: rgba(0,223,162,0.1);
-    border-color: rgba(0,223,162,0.25);
-    transform: scale(1.05);
-  }
-  .serv-icon svg { width: 18px; height: 18px; stroke: var(--blue); fill: none; stroke-width: 1.6; transition: stroke var(--t); }
-  .serv-card:hover .serv-icon svg { stroke: var(--green); }
-  .serv-card h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--text);
-  }
-  .serv-card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
-  .serv-bullets { list-style: none; margin-top: 0.85rem; padding: 0; }
-  .serv-bullets li {
-    font-size: 12px;
-    color: var(--green);
-    font-weight: 500;
-    padding: 2px 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    opacity: 0.85;
-    transition: opacity var(--t);
-  }
-  .serv-card:hover .serv-bullets li { opacity: 1; }
-  .serv-bullets li::before { content: '→'; font-size: 11px; }
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 0 1.5rem;position:relative;z-index:1}
+.footer-inner{display:grid;grid-template-columns:1fr 2fr;gap:3rem}
+.footer-brand .logo{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;margin-bottom:.5rem}
+.footer-brand .logo span{color:var(--green)}
+.footer-brand p{font-size:12.5px;color:var(--muted);line-height:1.65;max-width:240px}
+.footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:.85rem}
+.footer-col a{display:block;font-size:13px;color:var(--muted);margin-bottom:.45rem;transition:color var(--t)}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.footer-bottom p{font-size:12px;color:var(--dim)}
 
-  /* ── CTA ── */
-  .cta-section {
-    margin-top: 4rem;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    padding: 3.5rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(67,97,238,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .cta-section > * { position: relative; }
-  .cta-eyebrow {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--green);
-    background: rgba(0,223,162,0.07);
-    border: 1px solid rgba(0,223,162,0.18);
-    padding: 4px 14px;
-    border-radius: 999px;
-    margin-bottom: 1.25rem;
-  }
-  .cta-section h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    margin-bottom: 0.75rem;
-    line-height: 1.15;
-  }
-  .cta-section p {
-    font-size: 14px;
-    color: var(--muted);
-    max-width: 420px;
-    margin: 0 auto 2.25rem;
-  }
-  .btn-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #fff;
-    background: var(--blue);
-    border: none;
-    padding: 16px 40px;
-    border-radius: 999px;
-    cursor: pointer;
-    text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    transition:
-      transform var(--t) var(--ease),
-      box-shadow var(--t) var(--ease),
-      background var(--t);
-    box-shadow: 0 4px 24px rgba(67,97,238,0.35);
-  }
-  .btn-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
-    opacity: 0;
-    transition: opacity var(--t);
-  }
-  .btn-cta:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 8px 40px rgba(67,97,238,0.55);
-    background: #5472f5;
-  }
-  .btn-cta:hover::before { opacity: 1; }
-  .btn-cta:active { transform: translateY(-1px) scale(0.99); }
-  .btn-cta .arrow {
-    display: inline-flex;
-    transition: transform var(--t) var(--ease);
-  }
-  .btn-cta:hover .arrow { transform: translateX(4px); }
+/* ═══════════════════════════════════════
+   SECTION LABEL
+═══════════════════════════════════════ */
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.sec-label .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue);flex-shrink:0}
+.sec-label span{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8fa3ff}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
 
-  /* ── FOOTER ── */
-  footer {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 2rem 1.5rem;
-    font-size: 11.5px;
-    color: var(--dimmed);
-    border-top: 1px solid var(--border);
-    letter-spacing: 0.05em;
-  }
+/* ═══════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
 
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  header h1, .header-eyebrow, .header-desc, .header-pills {
-    animation: fadeUp 0.7s var(--ease) both;
-  }
-  .header-eyebrow { animation-delay: 0.05s; }
-  header h1       { animation-delay: 0.15s; }
-  .header-desc    { animation-delay: 0.25s; }
-  .header-pills   { animation-delay: 0.35s; }
-
-  @media print { .btn-csv, .btn-cta { display: none; } }
-
-  /* ── MOBILE RESPONSIVE ── */
-  @media (max-width: 640px) {
-    body { font-size: 14px; }
-    .page { padding: 0 1rem 4rem; }
-    header { padding: 3.5rem 1rem 3rem; }
-    header h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
-    .header-desc { font-size: 13px; }
-    .orb-1 { width: 260px; height: 260px; }
-    .orb-2 { width: 220px; height: 220px; }
-    .table-outer { border-radius: var(--radius-md); }
-    .servicios-grid { grid-template-columns: 1fr; }
-    .cta-section { padding: 2.5rem 1.25rem; border-radius: var(--radius-lg); }
-    .cta-section h2 { font-size: 1.7rem; }
-    .btn-cta { font-size: 14px; padding: 15px 28px; width: 100%; justify-content: center; }
-    .csv-bar { justify-content: stretch; }
-    .btn-csv { width: 100%; justify-content: center; }
-    .section-label span { font-size: 9px; letter-spacing: 0.14em; }
-    .clause-box { padding: 1.25rem 1.1rem; }
-    .header-pills { gap: 6px; }
-    .h-pill { font-size: 10px; padding: 3px 10px; }
-  }
-  @media (max-width: 400px) {
-    header h1 { font-size: 2rem; }
-  }
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero-visual{order:-1}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .plans-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .test-grid{grid-template-columns:1fr 1fr}
+  .maps-section{grid-template-columns:1fr;gap:2rem}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-links{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  .container{padding:0 1rem}
+  .section{padding:3.5rem 0}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero{min-height:auto;padding:3rem 0}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .plans-grid,.why-grid,.test-grid{grid-template-columns:1fr}
+  .maps-section{padding:2rem 1.5rem}
+  .cta-final{padding:2.5rem 1.5rem;border-radius:20px}
+  .cta-final .btn-lg{width:100%;justify-content:center}
+  .services-grid{grid-template-columns:1fr}
+  .footer-links{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .csv-bar{justify-content:stretch}
+  .btn-csv{width:100%;justify-content:center}
+  .scroll-hint{display:flex}
+}
+@media(max-width:400px){
+  .hero h1{font-size:2rem}
+  h2.section-title{font-size:1.7rem}
+}
 </style>
 </head>
 <body>
 
+<!-- ORBS -->
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
 
-<!-- HEADER -->
-<header>
-  <div class="header-grid"></div>
-  <p class="header-eyebrow">Publicidad Digital Local</p>
-  <h1>En<span class="accent">Lampa</span>.cl</h1>
-  <p class="header-desc">Catálogo Comercial · Tarifas, Condiciones y Servicios de Valor Agregado</p>
-  <div class="header-pills">
-    <span class="h-pill">Tarifas CLP</span>
-    <span class="h-pill">Permanencia Orgánica</span>
-    <span class="h-pill">Omnicanal</span>
-  </div>
-</header>
-
-<div class="page">
-
-  <!-- A) MATRIZ DE TARIFAS -->
-  <div class="section-label"><span class="dot"></span><span>A — Matriz de tarifas</span></div>
-
-  <p class="scroll-hint">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M15 8l4 4-4 4"/></svg>
-    Desliza para ver toda la tabla
-  </p>
-
-  <div class="table-outer">
-    <div class="table-wrap">
-    <table class="tarifa-table" id="tarifa-table">
-      <thead>
-        <tr>
-          <th>Código</th>
-          <th>Formato</th>
-          <th>Redes</th>
-          <th>Duración</th>
-          <th>Tipo</th>
-          <th>Precio CLP</th>
-          <th>Permanencia</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="code-badge">PB-001</span></td>
-          <td>Post imagen + coletilla</td>
-          <td><div class="red-tags"><span class="red-tag">Facebook</span><span class="red-tag">Instagram</span></div></td>
-          <td>—</td>
-          <td><span class="tipo-pill tipo-unit">Unitario</span></td>
-          <td class="precio">$10.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-        <tr>
-          <td><span class="code-badge">PB-002</span></td>
-          <td>Post + Historias</td>
-          <td><div class="red-tags"><span class="red-tag">Facebook</span><span class="red-tag">Instagram</span></div></td>
-          <td>—</td>
-          <td><span class="tipo-pill tipo-combo">Combo</span></td>
-          <td class="precio">$15.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-        <tr>
-          <td><span class="code-badge">RV-010</span></td>
-          <td>Reel / Video Vertical</td>
-          <td><div class="red-tags"><span class="red-tag">TikTok</span></div></td>
-          <td>10 seg</td>
-          <td><span class="tipo-pill tipo-unit">Unitario</span></td>
-          <td class="precio">$10.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-        <tr>
-          <td><span class="code-badge">RV-020</span></td>
-          <td>Reel / Video Vertical</td>
-          <td><div class="red-tags"><span class="red-tag">TikTok</span></div></td>
-          <td>20 seg</td>
-          <td><span class="tipo-pill tipo-unit">Unitario</span></td>
-          <td class="precio">$20.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-        <tr>
-          <td><span class="code-badge">RV-060</span></td>
-          <td>Reel 60s Dedicado</td>
-          <td><div class="red-tags"><span class="red-tag">TikTok</span></div></td>
-          <td>60 seg</td>
-          <td><span class="tipo-pill tipo-unit">Unitario</span></td>
-          <td class="precio">$35.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-        <tr>
-          <td><span class="code-badge">RC-002</span></td>
-          <td>Reel 60s Redes Unificadas</td>
-          <td><div class="red-tags"><span class="red-tag">TikTok</span><span class="red-tag">Facebook</span></div></td>
-          <td>60 seg</td>
-          <td><span class="tipo-pill tipo-combo">Combo</span></td>
-          <td class="precio">$45.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-        <tr class="highlight-row">
-          <td><span class="code-badge">KP-003</span></td>
-          <td>Kit Reel 60s Omnicanal</td>
-          <td><div class="red-tags"><span class="red-tag">TikTok</span><span class="red-tag">Facebook</span><span class="red-tag">Instagram</span></div></td>
-          <td>60 seg</td>
-          <td><span class="tipo-pill tipo-kit">Kit Premium</span></td>
-          <td class="precio">$50.000</td>
-          <td><span class="perm">✓ Orgánica Absoluta</span></td>
-        </tr>
-      </tbody>
-    </table>
-    </div><!-- /.table-wrap -->
-  </div><!-- /.table-outer -->
-
-  <div class="csv-bar">
-    <button class="btn-csv" onclick="downloadCSV()">
-      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 15V3M12 15l-4-4M12 15l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
-      Descargar tarifas en CSV
-    </button>
-  </div>
-
-  <!-- B) CLÁUSULA ALGORÍTMICA -->
-  <div class="section-label"><span class="dot"></span><span>B — Condiciones del servicio · Cláusula algorítmica</span></div>
-
-  <div class="clause-box">
-    <p class="clause-title">Nota Especial de Servicio — Responsabilidad Algorítmica y Base de Referencia</p>
-    <p><strong>Sobre cambios algorítmicos de terceros:</strong> EnLampa.cl no se hace responsable de los cambios, modificaciones, actualizaciones o fluctuaciones en los algoritmos internos propios de cada red social externa (Facebook, Instagram, TikTok u otras). Dichas plataformas son entidades independientes cuyos criterios de distribución orgánica pueden variar en cualquier momento sin previo aviso, y escapan completamente al control técnico y operativo de nuestros servicios.</p>
-    <p><strong>Base de referencia consolidada:</strong> La valorización de nuestros servicios de publicidad digital se sustenta en nuestra base de datos propietaria, construida con seguidores locales verificados e interacciones reales generadas en la comunidad EnLampa.cl. Esta base constituye el activo de referencia fijo e independiente de los algoritmos de terceros, y es el fundamento objetivo sobre el cual se calculan los alcances, coberturas y tarifas ofrecidas.</p>
-    <p><strong>Compromiso de excelencia:</strong> EnLampa.cl declara expresamente que orienta todos sus esfuerzos técnicos, creativos y estratégicos hacia la obtención de los mejores resultados posibles para cada cliente. Este es el objetivo central y permanente de nuestro servicio. Trabajamos con criterios de calidad, transparencia y mejora continua como pilares fundamentales de nuestra relación comercial.</p>
-  </div>
-
-  <!-- C) SERVICIOS ADICIONALES -->
-  <div class="section-label"><span class="dot"></span><span>C — Servicios adicionales de valor agregado</span></div>
-
-  <div class="servicios-grid">
-    <div class="serv-card">
-      <div class="serv-icon">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10M12 17v4"/></svg>
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo">En<span>Lampa</span>.cl</a>
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#planes">Planes</a>
+        <a href="#tarifas">Tarifas</a>
+        <a href="#por-que">Por qué elegirnos</a>
+        <a href="#testimonios">Testimonios</a>
       </div>
-      <h3>Sitios Web para Pymes</h3>
-      <p>Diseño y desarrollo profesional optimizado para el comercio local. Arquitectura de contenidos, identidad visual, contacto y versión móvil adaptativa.</p>
-    </div>
-    <div class="serv-card">
-      <div class="serv-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      <div class="nav-cta">
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Quiero%20información%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="btn btn-green btn-sm">WhatsApp</a>
       </div>
-      <h3>Presencia en Google Maps</h3>
-      <p>Perfil de negocio completo en Google Business: posicionamiento geográfico, horarios, contacto, catálogo e indexación para búsquedas locales.</p>
-    </div>
-    <div class="serv-card">
-      <div class="serv-icon">
-        <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-      </div>
-      <h3>Producción Aérea con Drone HD</h3>
-      <p>Fotografía y video aéreo profesional en alta definición. Ideal para infraestructura, locales y eventos. Impacto visual inmediato y diferenciación de marca.</p>
-    </div>
-    <div class="serv-card">
-      <div class="serv-icon">
-        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
-      </div>
-      <h3>Página Link-in-Bio</h3>
-      <p>Tu negocio en un solo enlace. Página personalizada 100% con botones a redes sociales, sitio web, ofertas, correo y más. Carga ultrarrápida.</p>
-      <ul class="serv-bullets">
-        <li>Centraliza múltiples destinos</li>
-        <li>Diseño 100% personalizado</li>
-        <li>Carga ultrarrápida</li>
-        <li>Úsala desde cualquier red</li>
-      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
-
-  <!-- CTA -->
-  <div class="cta-section">
-    <p class="cta-eyebrow">EnLampa.cl</p>
-    <h2>¿Listo para activar<br>tu campaña?</h2>
-    <p>Convierte tu inversión en un activo digital permanente. Selecciona tu tarifa y empieza hoy.</p>
-    <a class="btn-cta" href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Quiero%20contratar%20un%20espacio%20publicitario%20para%20mi%20emprendimiento.%20%C2%BFMe%20dar%C3%ADas%20los%20detalles%20para%20transferir%3F" target="_blank" rel="noopener">
-      Empezar Campaña · Cómo Pagar
-      <span class="arrow">→</span>
-    </a>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#servicios">Servicios</a>
+    <a href="#planes">Planes</a>
+    <a href="#tarifas">Tarifas</a>
+    <a href="#por-que">Por qué elegirnos</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Quiero%20información%20sobre%20sus%20servicios." target="_blank" rel="noopener" style="color:var(--green);font-weight:500">Hablar por WhatsApp →</a>
   </div>
+</nav>
 
-</div>
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Lampa, Chile · Plataforma local activa
+        </div>
+        <h1>Impulsamos<br>digitalmente los<br><span class="accent">negocios de Lampa</span></h1>
+        <p class="hero-sub">Ayudamos a comercios locales a conseguir más clientes mediante publicidad digital, redes sociales, presencia web y posicionamiento local.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Quiero%20contratar%20un%20servicio%20publicitario%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-green btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.12.549 4.112 1.51 5.843L0 24l6.337-1.487C8.048 23.471 9.984 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.849 0-3.594-.484-5.107-1.33l-.368-.215-3.763.883.924-3.657-.241-.38C3.007 15.49 2.182 13.821 2.182 12c0-5.414 4.404-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.414-4.404 9.818-9.818 9.818z"/></svg>
+            Hablar por WhatsApp
+          </a>
+          <a href="#planes" class="btn btn-ghost btn-lg">Ver planes →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num">+7.000</div>
+            <div class="stat-label">Seguidores locales combinados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Alcance orgánico local</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Permanencia del contenido</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Lampa</div>
+            <div class="stat-label">Publicidad enfocada en tu comuna</div>
+          </div>
+        </div>
+      </div>
+      <!-- Panel visual -->
+      <div class="hero-visual reveal">
+        <div class="hero-panel">
+          <div class="panel-header">
+            <div class="panel-dot" style="background:#00dfa2;box-shadow:0 0 6px #00dfa2"></div>
+            <div class="panel-dot" style="background:#4361ee;box-shadow:0 0 6px #4361ee"></div>
+            <div class="panel-dot" style="background:#ffd60a;box-shadow:0 0 6px #ffd60a"></div>
+            <span class="panel-title" style="margin-left:6px">EnLampa.cl · Dashboard</span>
+          </div>
+          <div class="metric-row"><div class="metric-label"><div class="ic-green ico">📱</div>TikTok Orgánico</div><div class="metric-val">+2.1k</div></div>
+          <div class="bar-wrap"><div class="bar" style="--w:72%"></div></div>
+          <div class="metric-row" style="margin-top:.6rem"><div class="metric-label"><div class="ic-blue ico">📘</div>Facebook Reach</div><div class="metric-val">+3.4k</div></div>
+          <div class="bar-wrap"><div class="bar" style="--w:88%"></div></div>
+          <div class="metric-row" style="margin-top:.6rem"><div class="metric-label"><div class="ic-yellow ico">📷</div>Instagram Views</div><div class="metric-val">+1.5k</div></div>
+          <div class="bar-wrap"><div class="bar" style="--w:55%"></div></div>
+          <div style="margin-top:1rem;padding:1rem;background:rgba(0,223,162,.06);border:1px solid rgba(0,223,162,.15);border-radius:12px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:12px;color:var(--muted)">Permanencia del contenido</div>
+            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--green)">Orgánica Absoluta ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ═══════════════════════════════════════
+     SERVICIOS
+═══════════════════════════════════════ -->
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="sec-label"><span class="dot"></span><span>Servicios disponibles</span></div>
+    <span class="tag tag-green">Lo que hacemos</span>
+    <h2 class="section-title reveal">Todo lo que tu negocio<br>necesita en un solo lugar</h2>
+    <p class="section-sub reveal">Desde publicidad en redes sociales hasta drones, sitios web y link-in-bio. Soluciones completas para el comercio de Lampa.</p>
+    <div class="services-grid">
+
+      <!-- Publicidad redes sociales -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-blue">📱</div>
+        <h3>Publicidad en Redes Sociales</h3>
+        <p>Posts y contenido promocional en Facebook e Instagram con texto publicitario en cinta inferior (coletilla). Permanencia orgánica absoluta.</p>
+        <ul class="serv-benefits"><li>Alcance local real</li><li>Contenido permanente</li><li>FB + IG simultáneo</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Publicidad%20en%20Redes%20Sociales.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Historias -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-green">📸</div>
+        <h3>Historias Patrocinadas</h3>
+        <p>Historias para Facebook, Instagram y TikTok. Formato visual de alto impacto con cobertura en las tres plataformas principales.</p>
+        <ul class="serv-benefits"><li>FB + IG + TikTok</li><li>Alta visibilidad</li><li>Diseño atractivo</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Historias%20Patrocinadas.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Reels 10s -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-yellow">🎬</div>
+        <h3>Reel 10 segundos</h3>
+        <p>Video vertical corto y directo al punto. Ideal para menciones, anuncios rápidos y promociones puntuales en TikTok, Instagram y Facebook.</p>
+        <ul class="serv-benefits"><li>Video vertical nativo</li><li>Alta retención</li><li>3 redes incluidas</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Reel%2010%20segundos.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Reels 20s -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-blue">🎥</div>
+        <h3>Reel 20 segundos</h3>
+        <p>Espacio publicitario medio. Mayor tiempo de exposición de marca para comunicar más detalles de tu negocio o producto.</p>
+        <ul class="serv-benefits"><li>Mayor retención</li><li>Doble exposición</li><li>Formato premium</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Reel%2020%20segundos.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Reel Dedicado 60s -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-green">🌟</div>
+        <h3>Reel Dedicado 60 seg</h3>
+        <p>Video completo y exclusivo de tu negocio. El formato más completo para contar tu historia, mostrar productos y generar confianza.</p>
+        <ul class="serv-benefits"><li>Video 100% tuyo</li><li>Guión y producción</li><li>Permanencia absoluta</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20Reel%20Dedicado%2060%20segundos.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-green btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Combo Reel 60s 2 redes -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-blue">🔗</div>
+        <h3>Reel 60s · 2 Redes</h3>
+        <p>Reel dedicado distribuido en TikTok + Facebook simultáneamente. Duplica tu cobertura con una sola inversión bien aprovechada.</p>
+        <ul class="serv-benefits"><li>TikTok + Facebook</li><li>Doble cobertura</li><li>Ahorro vs. unitario</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20Reel%2060s%20Redes%20Unificadas%20(TikTok%20%2B%20Facebook).%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Kit Omnicanal -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-green">🏆</div>
+        <h3>Kit Reel Omnicanal</h3>
+        <p>Máxima distribución: TikTok + Facebook + Instagram. La opción con mejor rendimiento financiero del catálogo. Solo $5.000 más por la 3ª red.</p>
+        <ul class="serv-benefits"><li>3 redes en 1</li><li>Mejor costo/impacto</li><li>Kit Premium</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20Kit%20Reel%2060s%20Omnicanal%20(TikTok%20%2B%20Facebook%20%2B%20Instagram).%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-green btn-sm">Lo quiero →</a>
+      </div>
+
+      <!-- Sitio web -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-blue">💻</div>
+        <h3>Sitio Web para Pymes</h3>
+        <p>Diseño y desarrollo profesional optimizado para el comercio local. Identidad visual, contacto, catálogo y versión móvil adaptativa.</p>
+        <ul class="serv-benefits"><li>Diseño profesional</li><li>100% responsive</li><li>SEO incluido</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Sitio%20Web%20para%20Pymes.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Contratar →</a>
+      </div>
+
+      <!-- Fanpage -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-yellow">📘</div>
+        <h3>Fanpage Profesional</h3>
+        <p>Creación y optimización completa de tu página de Facebook e Instagram. Perfil con identidad visual, información, portada y configuración correcta.</p>
+        <ul class="serv-benefits"><li>Perfil optimizado</li><li>Imagen de marca</li><li>Configuración total</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Fanpage%20Profesional.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Contratar →</a>
+      </div>
+
+      <!-- Link in bio -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-green">🔗</div>
+        <h3>Página Link-in-Bio</h3>
+        <p>Tu negocio en un solo enlace. Botones a redes, web, ofertas, WhatsApp y más. Diseño 100% personalizado, carga ultrarrápida desde cualquier red.</p>
+        <ul class="serv-benefits"><li>Centraliza todo</li><li>Diseño personalizado</li><li>Carga ultrarrápida</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Página%20Link-in-Bio%20personalizada.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-green btn-sm">Contratar →</a>
+      </div>
+
+      <!-- Fotografía aérea -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-yellow">🚁</div>
+        <h3>Fotografía Aérea con Drone</h3>
+        <p>Registro y edición de fotografía aérea profesional en HD. Ideal para destacar infraestructura, locales y eventos desde el cielo.</p>
+        <ul class="serv-benefits"><li>Drone HD profesional</li><li>Edición incluida</li><li>Impacto visual único</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Fotografía%20Aérea%20con%20Drone.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Contratar →</a>
+      </div>
+
+      <!-- Video drone -->
+      <div class="serv-card reveal">
+        <div class="serv-icon-wrap ic-blue">🎞️</div>
+        <h3>Video Drone HD</h3>
+        <p>Producción audiovisual aérea completa. Tomas cinematográficas, edición profesional y formato listo para redes sociales y marketing.</p>
+        <ul class="serv-benefits"><li>Tomas cinemáticas</li><li>Edición pro</li><li>Listo para redes</li></ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20Video%20Drone%20HD.%20%C2%BFPodrías%20darme%20más%20detalles%3F" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Contratar →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PLANES
+═══════════════════════════════════════ -->
+<section class="section" id="planes" style="background:var(--bg2)">
+  <div class="container">
+    <div class="sec-label"><span class="dot"></span><span>Planes comerciales</span></div>
+    <span class="tag tag-blue">Elige tu plan</span>
+    <h2 class="section-title reveal">Planes diseñados para<br>cada etapa de tu negocio</h2>
+    <p class="section-sub reveal">Sin contratos largos. Sin letra chica. Paga por lo que necesitas y escala cuando quieras.</p>
+    <div class="plans-grid">
+
+      <!-- Plan Emprendedor -->
+      <div class="plan-card reveal">
+        <div class="tag tag-blue" style="display:inline-block;margin-bottom:1rem">Emprendedor</div>
+        <div class="plan-name">Plan Emprendedor</div>
+        <div class="plan-desc">Ideal para negocios pequeños que están dando sus primeros pasos en el mundo digital.</div>
+        <ul class="plan-features">
+          <li><span class="chk">✓</span>Perfil básico web</li>
+          <li><span class="chk">✓</span>1 Historia en FB + IG</li>
+          <li><span class="chk">✓</span>1 Publicación promocional (Post + coletilla)</li>
+          <li><span class="chk">✓</span>Integración con WhatsApp</li>
+          <li><span class="chk">✓</span>Contenido permanente</li>
+        </ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20Plan%20Emprendedor.%20%C2%BFPodrías%20darme%20más%20detalles%20y%20el%20precio%3F" target="_blank" rel="noopener" class="btn btn-ghost btn-full">Quiero este plan →</a>
+      </div>
+
+      <!-- Plan Crecimiento (featured) -->
+      <div class="plan-card featured reveal">
+        <div class="plan-badge">Más solicitado</div>
+        <div class="tag tag-green" style="display:inline-block;margin-bottom:1rem">Crecimiento</div>
+        <div class="plan-name">Plan Crecimiento</div>
+        <div class="plan-desc">Para negocios medianos que quieren más visibilidad y empezar a dominar su categoría local.</div>
+        <ul class="plan-features">
+          <li><span class="chk">✓</span>Banner web destacado</li>
+          <li><span class="chk">✓</span>Historias FB + IG + TikTok</li>
+          <li><span class="chk">✓</span>2 Publicaciones promocionales</li>
+          <li><span class="chk">✓</span>Reel 20 segundos TikTok</li>
+          <li><span class="chk">✓</span>Optimización Fanpage</li>
+          <li><span class="chk">✓</span>Permanencia orgánica absoluta</li>
+        </ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20Plan%20Crecimiento.%20%C2%BFPodrías%20darme%20más%20detalles%20y%20el%20precio%3F" target="_blank" rel="noopener" class="btn btn-green btn-full">Quiero este plan →</a>
+      </div>
+
+      <!-- Plan Full Digital -->
+      <div class="plan-card reveal">
+        <div class="plan-badge" style="background:var(--blue);color:#fff">Recomendado</div>
+        <div class="tag tag-yellow" style="display:inline-block;margin-bottom:1rem">Premium</div>
+        <div class="plan-name">Plan Full Digital</div>
+        <div class="plan-desc">Máxima visibilidad para empresas que quieren liderar digitalmente en Lampa.</div>
+        <ul class="plan-features">
+          <li><span class="chk">✓</span>Kit Reel 60s Omnicanal (3 redes)</li>
+          <li><span class="chk">✓</span>Múltiples publicaciones y banners</li>
+          <li><span class="chk">✓</span>Landing page personalizada</li>
+          <li><span class="chk">✓</span>Fotografía aérea con Drone</li>
+          <li><span class="chk">✓</span>Branding digital completo</li>
+          <li><span class="chk">✓</span>Prioridad en la plataforma</li>
+          <li><span class="chk">✓</span>Página Link-in-Bio</li>
+        </ul>
+        <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20Plan%20Full%20Digital.%20%C2%BFPodrías%20darme%20más%20detalles%20y%20el%20precio%3F" target="_blank" rel="noopener" class="btn btn-primary btn-full">Quiero este plan →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     POR QUÉ ELEGIRNOS
+═══════════════════════════════════════ -->
+<section class="section" id="por-que">
+  <div class="container">
+    <div class="sec-label"><span class="dot"></span><span>Nuestra ventaja</span></div>
+    <span class="tag tag-green">Por qué elegirnos</span>
+    <h2 class="section-title reveal">Publicidad con conocimiento<br>real de Lampa</h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🏘️</div>
+        <h3>Audiencia Local Real</h3>
+        <p>Más de 7.000 seguidores locales verificados. Tu negocio llega a personas que viven, trabajan y compran en Lampa.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🌱</div>
+        <h3>Contenido Orgánico</h3>
+        <p>No compramos seguidores ni usamos bots. Toda nuestra audiencia es real, orgánica y generada con contenido comunitario genuino.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🗺️</div>
+        <h3>Conocemos la Comuna</h3>
+        <p>Sabemos cómo habla, qué consume y qué valora la comunidad de Lampa. Eso hace que tu publicidad sea mucho más efectiva.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">♾️</div>
+        <h3>Permanencia Absoluta</h3>
+        <p>Tus posts y reels no se borran. Son activos digitales permanentes que siguen generando visitas y clientes mes tras mes.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🤝</div>
+        <h3>Cercanía con los Comercios</h3>
+        <p>Trabajamos codo a codo con cada negocio. No somos una agencia impersonal, somos un equipo de tu misma comunidad.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📈</div>
+        <h3>Enfocados en Resultados</h3>
+        <p>Todo lo que hacemos está orientado a que tu negocio consiga más clientes, más ventas y más presencia en el mercado local.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     GOOGLE MAPS PRÓXIMAMENTE
+═══════════════════════════════════════ -->
+<section class="section" style="background:var(--bg2)" id="google-maps">
+  <div class="container">
+    <div class="maps-section reveal">
+      <div>
+        <div class="coming-label">Próximamente</div>
+        <h2 class="section-title" style="margin-top:1rem">Posicionamiento<br>en Google Maps</h2>
+        <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:1.25rem">Muy pronto podrás aparecer en las primeras búsquedas locales de Google cuando alguien busque tu rubro en Lampa.</p>
+        <ul class="maps-list">
+          <li><span class="dot"></span>Aparecer en búsquedas de Google</li>
+          <li><span class="dot"></span>Conseguir más reseñas positivas</li>
+          <li><span class="dot"></span>Optimización de perfil de negocio</li>
+          <li><span class="dot"></span>Indexación de horarios, contacto y catálogo</li>
+          <li><span class="dot"></span>Atraer clientes locales con alta intención de compra</li>
+        </ul>
+        <div style="margin-top:1.5rem">
+          <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Me%20interesa%20el%20servicio%20de%20posicionamiento%20en%20Google%20Maps.%20%C2%BFCuándo%20estará%20disponible%3F" target="_blank" rel="noopener" class="btn btn-ghost">Avisarme cuando esté listo →</a>
+        </div>
+      </div>
+      <div class="maps-mockup">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:1rem">Vista previa · Google Maps</div>
+        <div class="map-pin">
+          <div class="pin-ico">📍</div>
+          <div class="pin-info">
+            <div class="pin-name">Tu Negocio Local</div>
+            <div class="pin-sub">Lampa, Región Metropolitana</div>
+            <div class="pin-stars">★★★★★</div>
+          </div>
+          <div style="font-size:11px;color:var(--green);font-weight:500">Abierto</div>
+        </div>
+        <div class="map-pin">
+          <div class="pin-ico">🏪</div>
+          <div class="pin-info">
+            <div class="pin-name">Comercio Verificado</div>
+            <div class="pin-sub">+24 reseñas · Lampa Centro</div>
+            <div class="pin-stars">★★★★☆</div>
+          </div>
+          <div style="font-size:11px;color:var(--blue);font-weight:500">Destacado</div>
+        </div>
+        <div style="margin-top:1rem;padding:.85rem;background:rgba(67,97,238,.08);border:1px solid rgba(67,97,238,.15);border-radius:12px;text-align:center">
+          <div style="font-size:12px;color:var(--muted)">Posicionamiento garantizado</div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#8fa3ff;margin-top:4px">Próximamente disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     MATRIZ DE TARIFAS
+═══════════════════════════════════════ -->
+<section class="section" id="tarifas">
+  <div class="container">
+    <div class="sec-label"><span class="dot"></span><span>Tarifas oficiales</span></div>
+    <span class="tag tag-blue">Precios transparentes</span>
+    <h2 class="section-title reveal">Matriz de tarifas<br>publicitarias</h2>
+    <p class="section-sub reveal">Estrategia de precios señuelo: cuantas más redes, menor el costo por red. El Kit Omnicanal es la opción de mayor valor percibido.</p>
+
+    <p class="scroll-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M15 8l4 4-4 4"/></svg> Desliza para ver toda la tabla</p>
+
+    <div class="table-outer reveal">
+      <div class="table-scroll">
+        <table class="tarifa-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Formato</th>
+              <th>Redes</th>
+              <th>Duración</th>
+              <th>Tipo</th>
+              <th>Precio CLP</th>
+              <th>Permanencia</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="code-badge">PB-001</span></td>
+              <td>Post imagen + coletilla</td>
+              <td><div class="red-tags"><span class="r-tag">Facebook</span><span class="r-tag">Instagram</span></div></td>
+              <td>—</td>
+              <td><span class="tipo-pill tp-u">Unitario</span></td>
+              <td style="font-weight:600">$10.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20servicio%20PB-001%20Post%20imagen%20%2B%20coletilla%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero</a></td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">PB-002</span></td>
+              <td>Post + Historias</td>
+              <td><div class="red-tags"><span class="r-tag">Facebook</span><span class="r-tag">Instagram</span></div></td>
+              <td>—</td>
+              <td><span class="tipo-pill tp-c">Combo</span></td>
+              <td style="font-weight:600">$15.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20Combo%20PB-002%20Post%20%2B%20Historias%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero</a></td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">RV-010</span></td>
+              <td>Reel / Video Vertical</td>
+              <td><div class="red-tags"><span class="r-tag">TikTok</span></div></td>
+              <td>10 seg</td>
+              <td><span class="tipo-pill tp-u">Unitario</span></td>
+              <td style="font-weight:600">$10.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20servicio%20RV-010%20Reel%2010%20segundos%20TikTok%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero</a></td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">RV-020</span></td>
+              <td>Reel / Video Vertical</td>
+              <td><div class="red-tags"><span class="r-tag">TikTok</span></div></td>
+              <td>20 seg</td>
+              <td><span class="tipo-pill tp-u">Unitario</span></td>
+              <td style="font-weight:600">$20.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20servicio%20RV-020%20Reel%2020%20segundos%20TikTok%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero</a></td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">RV-060</span></td>
+              <td>Reel 60s Dedicado</td>
+              <td><div class="red-tags"><span class="r-tag">TikTok</span></div></td>
+              <td>60 seg</td>
+              <td><span class="tipo-pill tp-u">Unitario</span></td>
+              <td style="font-weight:600">$35.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20servicio%20RV-060%20Reel%2060s%20Dedicado%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero</a></td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">RC-002</span></td>
+              <td>Reel 60s Redes Unificadas</td>
+              <td><div class="red-tags"><span class="r-tag">TikTok</span><span class="r-tag">Facebook</span></div></td>
+              <td>60 seg</td>
+              <td><span class="tipo-pill tp-c">Combo</span></td>
+              <td style="font-weight:600">$45.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20Combo%20RC-002%20Reel%2060s%20TikTok%20%2B%20Facebook%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Lo quiero</a></td>
+            </tr>
+            <tr class="hl">
+              <td><span class="code-badge">KP-003</span></td>
+              <td>Kit Reel 60s Omnicanal</td>
+              <td><div class="red-tags"><span class="r-tag">TikTok</span><span class="r-tag">Facebook</span><span class="r-tag">Instagram</span></div></td>
+              <td>60 seg</td>
+              <td><span class="tipo-pill tp-k">Kit Premium</span></td>
+              <td style="font-weight:600;color:var(--green)">$50.000</td>
+              <td><span class="perm">✓ Absoluta</span></td>
+              <td><a href="https://wa.me/56920466352?text=%C2%A1Hola!%20Quiero%20contratar%20el%20Kit%20KP-003%20Reel%2060s%20Omnicanal%20(3%20redes)%20de%20EnLampa.cl" target="_blank" rel="noopener" class="btn btn-green btn-sm">Lo quiero</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="csv-bar">
+      <button class="btn-csv" onclick="downloadCSV()">
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 15V3M12 15l-4-4M12 15l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+        Descargar tarifas en CSV
+      </button>
+    </div>
+
+    <!-- CLÁUSULA -->
+    <div class="sec-label" style="margin-top:3rem"><span class="dot"></span><span>Condiciones del servicio</span></div>
+    <div class="clause-box reveal">
+      <p class="clause-title">Nota Especial de Servicio — Responsabilidad Algorítmica y Base de Referencia</p>
+      <p><strong>Sobre cambios algorítmicos de terceros:</strong> EnLampa.cl no se hace responsable de los cambios, modificaciones, actualizaciones o fluctuaciones en los algoritmos internos propios de cada red social externa (Facebook, Instagram, TikTok u otras). Dichas plataformas son entidades independientes cuyos criterios de distribución orgánica pueden variar en cualquier momento sin previo aviso.</p>
+      <p><strong>Base de referencia consolidada:</strong> La valorización de nuestros servicios se sustenta en nuestra base de datos propietaria de seguidores locales verificados e interacciones reales generadas en la comunidad EnLampa.cl. Esta base es el activo de referencia fijo e independiente de los algoritmos de terceros.</p>
+      <p><strong>Compromiso de excelencia:</strong> EnLampa.cl orienta todos sus esfuerzos técnicos, creativos y estratégicos hacia los mejores resultados posibles para cada cliente, con criterios de calidad, transparencia y mejora continua.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TESTIMONIOS
+═══════════════════════════════════════ -->
+<section class="section" id="testimonios" style="background:var(--bg2)">
+  <div class="container">
+    <div class="sec-label"><span class="dot"></span><span>Lo que dicen nuestros clientes</span></div>
+    <span class="tag tag-green">Testimonios</span>
+    <h2 class="section-title reveal">Negocios de Lampa que<br>ya crecen con nosotros</h2>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Después del reel de 60 segundos que hicieron para mi ferretería, la gente me empieza a reconocer en el barrio. Me dicen que me vieron en TikTok. Nunca había tenido tanto movimiento en el local."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:rgba(0,223,162,.12);color:var(--green)">CR</div>
+          <div><div class="test-name">Carlos Riquelme</div><div class="test-biz">Ferretería El Clavo Feliz · Lampa</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Lo mejor fue que el contenido queda para siempre. Sigo recibiendo mensajes de personas que vieron la publicación de meses atrás. Para una pequeña pastelería como la mía, eso no tiene precio."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:rgba(67,97,238,.12);color:#8fa3ff">MP</div>
+          <div><div class="test-name">María Paz Leiva</div><div class="test-biz">Pastelería Dulce Lampa · Lampa Centro</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Hice el Kit Omnicanal y fue la mejor decisión. En tres redes al mismo tiempo, con un solo pago. Mi taller mecánico ahora tiene lista de espera para atención. Muy recomendado."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:rgba(255,214,10,.1);color:var(--yellow)">JA</div>
+          <div><div class="test-name">Jorge Araya</div><div class="test-biz">Taller Automotriz Araya · Lampa Norte</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CTA FINAL
+═══════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-final reveal">
+      <span class="tag tag-green" style="display:inline-block;margin-bottom:1.25rem">EnLampa.cl · Tu plataforma local</span>
+      <h2>Tu negocio también puede<br>crecer digitalmente</h2>
+      <p>Únete a los comercios de Lampa que ya tienen presencia digital permanente. El primer paso es una conversación por WhatsApp.</p>
+      <a href="https://wa.me/56920466352?text=%C2%A1Hola%20EnLampa.cl!%20Quiero%20contratar%20un%20espacio%20publicitario%20para%20mi%20emprendimiento.%20%C2%BFMe%20dar%C3%ADas%20los%20detalles%20para%20transferir%3F" target="_blank" rel="noopener" class="btn btn-green btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.12.549 4.112 1.51 5.843L0 24l6.337-1.487C8.048 23.471 9.984 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.849 0-3.594-.484-5.107-1.33l-.368-.215-3.763.883.924-3.657-.241-.38C3.007 15.49 2.182 13.821 2.182 12c0-5.414 4.404-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.414-4.404 9.818-9.818 9.818z"/></svg>
+        Empezar Campaña · Cómo Pagar
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
 <footer>
-  EnLampa.cl · Todos los derechos reservados · Valores en Pesos Chilenos (CLP)
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">En<span>Lampa</span>.cl</div>
+        <p>Plataforma de publicidad digital y digitalización comercial para negocios de Lampa, Chile. Contenido con permanencia orgánica absoluta.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <a href="#servicios">Posts y Publicaciones</a>
+          <a href="#servicios">Historias</a>
+          <a href="#servicios">Reels y Videos</a>
+          <a href="#servicios">Sitios Web</a>
+          <a href="#servicios">Drone HD</a>
+        </div>
+        <div class="footer-col">
+          <h4>Plataforma</h4>
+          <a href="#planes">Planes</a>
+          <a href="#tarifas">Tarifas</a>
+          <a href="#google-maps">Google Maps</a>
+          <a href="#servicios">Link-in-Bio</a>
+          <a href="#por-que">Por qué elegirnos</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <a href="https://wa.me/56920466352" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="#inicio">Inicio</a>
+          <a href="#testimonios">Testimonios</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EnLampa.cl · Todos los derechos reservados · Valores en Pesos Chilenos (CLP)</p>
+      <p style="color:var(--green);font-size:12px">Hecho con ♥ para Lampa</p>
+    </div>
+  </div>
 </footer>
 
 <script>
+/* ── HAMBURGER MENU ── */
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('mobile-menu');
+ham.addEventListener('click', () => {
+  menu.classList.toggle('open');
+  const spans = ham.querySelectorAll('span');
+  if (menu.classList.contains('open')) {
+    spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  ham.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+}));
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || 0);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
+  const idx = siblings.indexOf(el);
+  el.dataset.delay = idx * 70;
+  observer.observe(el);
+});
+
+/* ── SMOOTH NAV CLOSE ON ANCHOR ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ── CSV DOWNLOAD ── */
 function downloadCSV() {
   const rows = [
     ['Código','Formato','Redes','Duración','Tipo','Precio CLP','Permanencia'],
@@ -711,28 +982,12 @@ function downloadCSV() {
     ['KP-003','Kit Reel 60s Omnicanal','TikTok + Facebook + Instagram','60 seg','Kit Premium','$50.000','Permanencia Orgánica Absoluta'],
   ];
   const csv = rows.map(r => r.map(c => '"'+c+'"').join(',')).join('\n');
-  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = 'EnLampa_Tarifas.csv'; a.click();
   URL.revokeObjectURL(url);
 }
-
-// Scroll-triggered fade-in for cards and sections
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.serv-card, .clause-box, .table-outer, .cta-section').forEach((el, i) => {
-  el.style.cssText += `opacity:0; transform:translateY(24px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1) ${i*0.06}s, transform 0.55s cubic-bezier(0.22,1,0.36,1) ${i*0.06}s, border-color 0.35s, background 0.35s, box-shadow 0.35s`;
-  observer.observe(el);
-});
 </script>
 </body>
 </html>
